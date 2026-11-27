@@ -15,9 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"/>
 <link rel="manifest" href="manifest.json"/>
 <title>Wild Rift Draft — Şampiyon Counter, Build ve Tier Listesi</title>
-<meta name="description" content="Wild Rift draft simulator, ban/pick, counter and tier list tool.">
-<link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
-<link rel="preconnect" href="https://raw.communitydragon.org" crossorigin>
+<meta name="description" content="Wild Rift için güncel şampiyon counter (ct/ctby) listeleri, önerilen item build'leri, rün dizilimleri, tier listesi ve yama notları. Draft aşamasında rakibine göre en iyi seçimi yap."/>
 <link rel="canonical" href="https://marcellusarel.github.io/Wild-Rift-Draft/"/>
 
 <!-- Open Graph (WhatsApp/Discord/Facebook önizleme kartı) -->
@@ -141,9 +139,6 @@ input{font-family:inherit}
 <p style="margin-top:12px;color:#7a7a9a">Yükleniyor…</p>
 <noscript><p>Bu uygulamanın çalışması için JavaScript gereklidir.</p></noscript>
 </main></div>
-<footer id="seo-footer" style="max-width:640px;margin:0 auto;padding:16px 20px 24px;font-size:12px;line-height:1.5;color:#7a7a9a;text-align:center">
-<p>Wild Rift Draft Asistanı; ban/pick draft simülasyonu yapmanı, şampiyon counter listelerini, build ve rün önerilerini ve güncel tier listesini tek yerde görmeni sağlayan ücretsiz bir araçtır.</p>
-</footer>
 <div id="builderFab" style="display:none;position:fixed;bottom:16px;right:16px;z-index:9997;
   padding-bottom:env(safe-area-inset-bottom)"></div>
 <div id="profileFab" style="display:none;position:fixed;bottom:64px;right:16px;z-index:9997;
@@ -5881,125 +5876,87 @@ let builderPickSearch  = "";
 
 // ─── YAMA VERİSİ ─────────────────────────────────────────────
 let patchData = {
-  version: "7.3f",
-  date: "11 Kasım 2026",
-  newChamps: ["sylas"],
-  buffs:   ["graves","akshan","lucian","rumble","yasuo"],
-  nerfs:   ["kalista","shen","kassadin"],
-  changes: ["viktor","irelia"],
+  version: "7.3g",
+  date: "25 Kasım 2026",
+  newChamps: [],
+  buffs:   ["vayne","irelia","garen","sylas"],
+  nerfs:   ["smolder"],
+  changes: ["aurora"],
   details: {
-    sylas:     "İsyanın Zinciri Sylas Vadi'ye geldi — düşmanların ultisini çalıp kendi hasar ve oyun kurma aracı olarak kullanabiliyor",
-    kalista:   "Baron koridorunda erken safhalarda fazla baskın olduğu için rakiplerine karşılık verme fırsatı tanımak adına erken baskısı azaltıldı — Delici'nin ilk seviyedeki taban hasarı düşürüldü, ileri seviyelerde artırıldı",
-    viktor:    "Önemli anlarda ağırlığını koymakta zorlandığı için gücünün bir kısmı güvenilir alan hasarından düello potansiyeline ve yetenek atışlarına kaydırıldı",
-    shen:      "Son kule değişiklikleriyle birlikte harita baskısından ödün vermeden ultisiyle takım arkadaşlarını koruyabildiği için harita çapındaki hamlelerini daha anlamlı bir karar haline getirmek amacıyla ultisinin bekleme süresi uzatıldı ve kalkan gücü azaltıldı",
-    irelia:    "Saldırı gücü eşyalarına yatırım yapmadan fazla hasar verdiği için taban hasarının bir kısmı saldırı hızı ve saldırı gücü oranlarına kaydırıldı; saldırıya yönelik eşya dizmesi daha iyi ödüllendirilecek",
-    graves:    "Hasarı fazlasıyla yüksek ama çatışmada yeterince uzun kalamadığı için orman çatışmalarında ve takım savaşlarında ayakta kalabilmesi adına zırhı arttırıldı",
-    akshan:    "Orta koridorda, özellikle büyücülere karşı ayakta kalmakta zorlandığı için koridorda takaslara daha rahat girebilmesi adına büyü direnci arttırıldı",
-    lucian:    "En son yamadan beri ayak uydurmakta zorlandığı için orta ve ileri safhalarda daha sağlam hasar çıkarabilmesi adına yeteneklerinin saldırı gücü oranları arttırıldı",
-    rumble:    "Baron koridorunda ivme kaybettiği için rakiplerine kafa tutabilmesi adına yetenek setine birkaç güçlendirme getirildi",
-    kassadin:  "Yüksek beceri düzeylerinde fazla rahat güçlendiği ve Asırlık Sopa güçlendirmesiyle çok daha güçlü olması beklendiği için oyunun ileri safhalarındaki gücü dizginlendi",
-    yasuo:     "Zorlanmaya devam ettiği için takım savaşlarında hayatta kalabilmesi adına dayanıklılığı, rakiplerin arasında atılırken verdiği hasar ise arttırıldı",
+    vayne:   "Dizilimi ne olursa olsun korkutucu bir düellocu olarak ününün hakkını veremediği için sürekli hasarı ve ulti sırasındaki anlık hasar potansiyeli arttırıldı",
+    irelia:  "Önceki ayarlamalar biraz aşırıya kaçıp koridorda tutunmasını zorlaştırdığı için Uçarbıçak'ın bekleme süresi azaltıldı, koridor gücü ve hayatta kalma becerisi arttırıldı",
+    garen:   "Dayanıklılığına fazla bel bağladığı için hasara yönelik dizilim yaptığında daha sert vurabilmesi adına Saldırı Gücü oranları arttırıldı",
+    sylas:   "Oyuna alışıldıkça performansı arttığı için aşırıya kaçmadan koridorda ayakta kalabilmesi adına minyon temizleme ve hayatta kalma becerilerine ufak bir güçlendirme getirildi",
+    smolder: "Oyunun ileri safhalarında baş belasına dönüşmesi fazla kolay olduğu için yük biriktirme hızı düşürüldü, erken ve orta safhalardaki hayatta kalma becerisi azaltıldı",
+    aurora:  "İlk yeteneğinin her iki kullanımının genişliği görsel efektleriyle daha iyi eşleşecek şekilde ayarlandı, saldırılarının ne zaman isabet edeceği netleştirildi",
   },
   // Şampiyon detay sayfasında gösterilen, yetenek bazlı ayrıntılı yama notları
   detailsFull: {
-    kalista: [
-      { skill: "Delici", changes: [
-        "Taban Hasar: 70/135/200/265 → 30/110/190/270"
+    vayne: [
+      { skill: "Gümüş Ok", changes: [
+        "Pasif Hasarı: %6/%7/%8/%9 → %5,5/%7/%8,5/%10"
       ]},
-    ],
-    viktor: [
-      { skill: "Güç Aktarımı", changes: [
-        "İlk Hasar: 45/60/75/90 + %30 Yetenek Gücü → 50/70/90/110 + %40 Yetenek Gücü"
-      ]},
-      { skill: "Hextech Işını", changes: [
-        "İlk Hasar: 75/120/165/210 + %30 Yetenek Gücü → 70/115/160/205 + %40 Yetenek Gücü",
-        "Sarsan Patlama Hasarı: 30/70/110/150 + %60 Yetenek Gücü → 20/60/100/140 + %75 Yetenek Gücü"
-      ]},
-      { skill: "Sihir Fırtınası", changes: [
-        "Zamanla Verilen Hasar Yetenek Gücü Oranı: %40 → %35"
-      ]},
-    ],
-    shen: [
-      { skill: "Birlikten Kuvvet Doğar", changes: [
-        "Bekleme Süresi: 110/100/90 saniye → 120/110/100 saniye",
-        "Taban Kalkan Değeri: 170/340/510 → 160/260/360"
+      { skill: "Son Hazırlık", changes: [
+        "İlave Saldırı Gücü: 30/40/50 → 40/50/60"
       ]},
     ],
     irelia: [
-      { skill: "Ionia Azmi", changes: [
-        "Saldırı Hızı: %3 ila 17 (seviyeye bağlı) → %11 ila 25 (seviyeye bağlı)",
-        "Hasar: 25 ila 150 (seviyeye bağlı) + %30 İlave Saldırı Gücü → 10 ila 80 (seviyeye bağlı) + %20 İlave Saldırı Gücü"
+      { skill: "Taban Nitelikler", changes: [
+        "Taban Saldırı Gücü: 58 → 62"
       ]},
       { skill: "Uçarbıçak", changes: [
-        "Saldırı Gücü Oranı: %65 → %80",
-        "İyileştirme: %11/%14/%17/%20 Saldırı Gücü → %9/%11/%13/%15 Saldırı Gücü"
+        "Bekleme Süresi: 9/8/7/6 sn. → 8/7/6/5 sn.",
+        "İyileştirme: %9/%11/%13/%15 → %11/%13/%15/%17"
       ]},
     ],
-    graves: [
-      { skill: "Taban İstatistikler", changes: [
-        "Zırh: 36 → 40",
-        "Seviye Başına Zırh: 4,5 → 5"
+    garen: [
+      { skill: "Yargı", changes: [
+        "Dönme Başına Hasar: 13/17/21/25 + %25/%30/%35/%40 Saldırı Gücü → 10/13/16/19 + %30/%36/%42/%48 Saldırı Gücü",
+        "Zırh Eksiltme: %10 → %15"
       ]},
     ],
-    akshan: [
-      { skill: "Taban İstatistikler", changes: [
-        "Büyü Direnci: 30 → 34"
+    aurora: [
+      { skill: "Çifte Nazar", changes: [
+        "Atış genişliği ilk kullanımda azaltıldı ve yeniden kullanıldığında dönüşteki genişliği arttırıldı"
       ]},
     ],
-    lucian: [
-      { skill: "Işık Silahşoru", changes: [
-        "İkinci Atış Saldırı Gücü Oranı: %40/50/60 → %45/55/65"
+    smolder: [
+      { skill: "Hapşuu!", changes: [
+        "Bekleme Süresi: 12/11/10/9 sn. → 13/12/11/10 sn."
       ]},
-      { skill: "Işık Atışı", changes: [
-        "İlave Saldırı Gücü Oranı: %100 → %120"
-      ]},
-    ],
-    rumble: [
-      { skill: "Hurdalık Devi", changes: [
-        "Normal Saldırı Büyü Hasarı Yetenek Gücü Oranı: %20 → %25"
-      ]},
-      { skill: "Dengeleyici", changes: [
-        "Hasar: 700/1050/1400 + %200 Yetenek Gücü → 800/1200/1600 + %220 Yetenek Gücü"
+      { skill: "Uç Uç Ejderim", changes: [
+        "Bekleme Süresi: 18/16/14/12 sn. → 22/19/16/13 sn."
       ]},
     ],
-    kassadin: [
-      { skill: "Taban İstatistikler", changes: [
-        "Büyü Direnci: 38 → 34"
+    sylas: [
+      { skill: "Kırbaç Zincir", changes: [
+        "Minyonlara verilen Patlama Hasarı: %30 → %35"
       ]},
-      { skill: "Güç Darbesi", changes: [
-        "Yetenek Gücü Oranı: %60 → %50"
-      ]},
-    ],
-    yasuo: [
-      { skill: "Taban İstatistikler", changes: [
-        "Seviye Başına Zırh: 4,3 → 5,2"
-      ]},
-      { skill: "Atılgan Kılıç", changes: [
-        "Taban Hasar: 70/80/90/100 → 70/90/110/130"
+      { skill: "Kral Katili", changes: [
+        "İlave Cana bağlı İyileştirme Oranı: %5 → %6,5"
       ]},
     ],
   },
-  // ── İTEM YAMA NOTLARI (7.3f resmi yama notlarına göre) ──
+  // ── İTEM YAMA NOTLARI (7.3g resmi yama notlarına göre) ──
   // Anahtarlar ITEM_IMG içindeki item key'leriyle birebir aynı olmalı.
-  itemBuffs:  ["ludens_echo","rod_of_ages","lich_bane","morellonomicon","kaenic_rookern"],
-  itemNerfs:  ["liandrys_torment","bulwark_of_the_mountain","black_mist_scythe","eclipse"],
+  itemBuffs:  ["immortal_shieldbow"],
+  itemNerfs:  ["berserkers_greaves","gunmetal_greaves","ardent_censer","harmonic_echo","guinsoos_rageblade"],
   itemNew:    [],
   itemDetails: {
-    ludens_echo: "Büyücü eşya seçenekleri kısıtlı hissettirdiği için daha fazla işlevsel dizilim sunmak amacıyla güçlendirildi — Uyumsuz Feryat İlk Atış Hasarı: 75 + %8 YG → 80 + %9 YG, Sonraki Atış Hasarı: 20 + %1,2 YG → 22,5 + %1,4 YG",
-    rod_of_ages: "Düşük performans gösteren büyücü eşyası olduğu için güçlendirildi — Bedel: 2700 → 2600, Antik Dönüşüm Mana İadesi: %15 → %20, Eski Toprak Yük Başına İlave Can: 15 → 20, Yük Başına İlave Mana: 30 → 40",
-    lich_bane: "Düşük performans gösteren büyücü eşyası olduğu için güçlendirildi — Hareket Hızı: %5 → %6, Büyülü Kılıç Yetenek Gücü Oranı: %45 → %50",
-    morellonomicon: "Düşük performans gösteren büyücü eşyası olduğu için erişimi kolaylaştırıldı — Bedel: 2650 → 2550",
-    kaenic_rookern: "Diğer dövüşçü eşyalarına ayak uydurmakta zorlandığı için daha rekabetçi hale getirildi — Saldırı Gücü: 40 → 45, Can: 350 → 400",
-    liandrys_torment: "Yakma dizilimleri fazla iyi performans gösterdiği için eşyanın saf yetenek gücünden ziyade pasif etkilerine odaklanması amacıyla zayıflatıldı — Yetenek Gücü: 70 → 60",
-    bulwark_of_the_mountain: "Destekler son destek eşyası bedel indirimlerinin ardından fazla hızlı altın kazandığı için ekonomiyi dengelemek amacıyla zayıflatıldı — Ruhdökümü Dakika Başına Kazanılan Altın: 75 → 60",
-    black_mist_scythe: "Destekler son destek eşyası bedel indirimlerinin ardından fazla hızlı altın kazandığı için ekonomiyi dengelemek amacıyla zayıflatıldı — Ruhdökümü Dakika Başına Kazanılan Altın: 75 → 60",
-    eclipse: "Hem Baron koridorunda hem de ormanda dövüşçüler için baskın bir seçim haline geldiği için gücü kısıldı (yamada \"Kararma\" olarak geçiyor) — Saldırı Gücü: 65 → 60",
+    immortal_shieldbow: "Özellikle kritik vuruş odaklı yakın dövüş şampiyonları için cazip bir seçenek olmadığı için güçlendirildi — Can Simidi Kalkan Değeri: 350-650 (Yakın) / 300-550 (Menzilli) → 380-700 (Yakın) / 320-550 (Menzilli)",
+    berserkers_greaves: "Nişancıların ileri safhadaki gücü (saldırı hızı ve hayatta kalma) kontrolden çıktığı için dizginlendi — Saldırı Hızı: %35 → %30, Kutlu Kılıç İsabet Halinde İyileştirme: 10 → 5",
+    gunmetal_greaves: "Nişancıların ileri safhadaki gücü kontrolden çıktığı için dizginlendi — Saldırı Hızı: %50 → %45, Kutlu Kılıç İsabet Halinde İyileştirme: 12 → 5",
+    ardent_censer: "Efsuncu desteklerle birleşen nişancıların ileri safhadaki gücünü azaltmak için zayıflatıldı — Buhurdanlık Kazanılan Saldırı Hızı: %30 → %25",
+    harmonic_echo: "Nişancı ve efsuncu destek gücünü dengelemek için zayıflatıldı — Yetenek Gücü: 40 → 25",
+    guinsoos_rageblade: "Nişancıların ileri safhadaki gücünü azaltmak için zayıflatıldı — Saldırı Hızı: %30 → %25",
   },
-  // ── RÜN YAMA NOTLARI ── (7.3f'de rün değişikliği yok)
+  // ── RÜN YAMA NOTLARI ──
   runeBuffs:  [],
-  runeNerfs:  [],
+  runeNerfs:  ["absolute_focus"],
   runeNew:    [],
-  runeDetails: {},
+  runeDetails: {
+    absolute_focus: "İlavesini etkinleştirmek büyücülere fazla kolay geldiği için etkisi azaltıldı — Tetiklenme Can Eşiği: %65 → %70, Saldırı Gücü: seviyeye bağlı 2-20 → 2-18, Yetenek Gücü: seviyeye bağlı 4-40 → 3,3-30",
+  },
 };
 
 // Riot sitesinden otomatik yama çek
@@ -7830,40 +7787,25 @@ const DDRAGON_FALLBACK = {
   aurelionsol_adc:"AurelionSol", orianna_adc:"Orianna",
   ziggs_adc:"Ziggs", yunara:"Yunara",
 };
-let DD_VER = "16.13.1";
-// numId -> Data Dragon id eşlemesi (otomatik, localStorage'da cache'li)
-let DD_MAP = {};
-try{
-  const c = JSON.parse(localStorage.getItem("ddMapV1")||"null");
-  if(c && c.map){ DD_MAP = c.map; if(c.ver) DD_VER = c.ver; }
-}catch(e){}
-const _ddUrl = (numId)=> DD_MAP[numId] ? `https://ddragon.leagueoflegends.com/cdn/${DD_VER}/img/champion/${DD_MAP[numId]}.png` : null;
-function champImgErr(el){
-  if(el.dataset.tried){ el.style.opacity='0'; return; }
-  el.dataset.tried = "1";
-  const alt = el.dataset.alt;
-  if(alt && alt !== el.src){ el.src = alt; } else { el.style.opacity='0'; }
+const DD_VER = "16.13.1";
+
+// Ana CDN (CommunityDragon "latest" ikon yolu) açılmazsa sırayla yedek kaynakları dener
+const _DD_SPECIAL = {"Wukong":"MonkeyKing","Nunu & Willump":"Nunu","LeBlanc":"Leblanc","Renata Glasc":"Renata","Rek'Sai":"RekSai","K'Sante":"KSante"};
+function _ddName(id){
+  if (DDRAGON_FALLBACK[id]) return DDRAGON_FALLBACK[id];
+  const n = (DB[id]||{}).name || "";
+  if (_DD_SPECIAL[n]) return _DD_SPECIAL[n];
+  if (n.includes("'")) { const c = n.replace(/[^A-Za-z]/g,""); return c.charAt(0).toUpperCase()+c.slice(1).toLowerCase(); }
+  return n.replace(/[^A-Za-z0-9]/g,"");
 }
-async function loadDDMap(){
-  try{
-    const vs = await (await fetch("https://ddragon.leagueoflegends.com/api/versions.json")).json();
-    const ver = vs[0];
-    const data = await (await fetch(`https://ddragon.leagueoflegends.com/cdn/${ver}/data/en_US/champion.json`)).json();
-    const map = {};
-    Object.values(data.data).forEach(c => { map[parseInt(c.key,10)] = c.id; });
-    DD_VER = ver; DD_MAP = map;
-    try{ localStorage.setItem("ddMapV1", JSON.stringify({ver, map})); }catch(e){}
-    // Ekrandaki yüklenmemiş / hatalı ikonları hızlı kaynağa çevir
-    document.querySelectorAll("img[data-cid]").forEach(img=>{
-      if(img.complete && img.naturalWidth>0) return;
-      const u = _ddUrl(img.dataset.cid);
-      if(u){ img.dataset.tried=""; img.style.opacity=""; img.src = u; }
-    });
-    // Tüm ikonları arka planda ısıt (cache)
-    Object.keys(CHAMP_ID).forEach(k=>{ const u=_ddUrl(CHAMP_ID[k]); if(u){ const i=new Image(); i.src=u; } });
-  }catch(e){ console.warn("DD map yüklenemedi", e); }
+function champImgFail(img){
+  const step = +(img.dataset.step||0);
+  const urls = [];
+  if (img.dataset.nid) urls.push(`https://cdn.communitydragon.org/latest/champion/${img.dataset.nid}/square`);
+  if (img.dataset.dd)  urls.push(`https://ddragon.leagueoflegends.com/cdn/${DD_VER}/img/champion/${img.dataset.dd}.png`);
+  if (step < urls.length) { img.dataset.step = step+1; img.src = urls[step]; }
+  else img.style.opacity = '0';
 }
-setTimeout(loadDDMap, 0);
 
 function champImg(id, size=36) {
   const numId = CHAMP_ID[id];
@@ -7883,7 +7825,7 @@ function champImg(id, size=36) {
   } else if (id === "norra") {
     url = NORRA_PHOTO;
   } else if (numId) {
-    url = _ddUrl(numId) || `${CDN}${numId}.png`;
+    url = `${CDN}${numId}.png`;
   } else if (DDRAGON_FALLBACK[id]) {
     url = `https://ddragon.leagueoflegends.com/cdn/${DD_VER}/img/champion/${DDRAGON_FALLBACK[id]}.png`;
   }
@@ -7900,9 +7842,9 @@ function champImg(id, size=36) {
     overflow:hidden;flex-shrink:0;background:#111128;position:relative;
     display:flex;align-items:center;justify-content:center">
     ${fallbackDiv}
-    <img src="${url}" alt="" width="${size}" height="${size}" decoding="async"
-      ${numId?`data-cid="${numId}" data-alt="${_ddUrl(numId)?CDN+numId+'.png':'https://ddragon.leagueoflegends.com/cdn/'+DD_VER+'/img/champion/'+(DD_MAP[numId]||'')+'.png'}"`:''}
-      onerror="champImgErr(this)"
+    <img src="${url}" alt="" width="${size}" height="${size}"
+      data-nid="${numId||''}" data-dd="${_ddName(id)}"
+      onerror="champImgFail(this)"
       style="border-radius:${r}px;object-fit:cover;object-position:top;
       position:relative;z-index:2;display:block"/>
   </div>`;
