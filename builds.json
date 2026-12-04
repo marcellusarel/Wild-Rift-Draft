@@ -5687,7 +5687,7 @@
     "boots": "Spellslinger's Shoes",
     "enchant": "Blackfire Torch",
     "runes": [
-      "Electrocute",
+      "Arcane Comet",
       "Manaflow Band",
       "Transcendence",
       "Gathering Storm",
@@ -5703,6 +5703,12 @@
       "3"
     ],
     "tier": "A",
-    "situational": []
+    "situational": [
+      {
+        "out": "Infinity Orb",
+        "in": "Oceanid's Trident",
+        "note": ""
+      }
+    ]
   }
 }
