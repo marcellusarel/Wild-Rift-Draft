@@ -117,41 +117,37 @@
   },
   "Mid": {
     "S+": [
-      "ryze",
-      "orianna",
-      "syndra"
+      "aurora",
+      "orianna"
     ],
     "S": [
       "taliyah",
-      "aurelionsol",
       "ahri",
-      "aurora"
+      "hwei",
+      "kassadin",
+      "viktor",
+      "ziggs",
+      "akali_mid"
     ],
     "A": [
       "zoe",
       "morgana_mid",
-      "velkoz",
-      "viktor",
       "norra",
       "kennen_mid",
-      "akali_mid",
       "jayce_mid",
       "zed_mid",
       "vex",
-      "lissandra",
-      "mel",
       "ekko",
       "singed_mid",
-      "kassadin",
       "yone",
       "annie",
-      "ziggs",
       "vladimir",
       "yasuo",
       "twisted_fate",
       "swain_mid",
       "irelia_mid",
-      "galio_mid"
+      "galio_mid",
+      "aurelionsol"
     ],
     "B": [
       "akshan_mid",
@@ -161,11 +157,13 @@
       "fizz",
       "katarina",
       "zyra_mid",
-      "heimerdinger"
+      "heimerdinger",
+      "teemo_mid",
+      "mel",
+      "velkoz"
     ],
     "C": [
       "brand_mid",
-      "teemo_mid",
       "talon",
       "kayle_mid"
     ]
